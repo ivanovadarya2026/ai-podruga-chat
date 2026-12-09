@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>AI-подруга — лёгкое общение</title>
+  <meta name="description" content="AI-собеседница для лёгкого общения. Выбери характер и начни разговор.">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(900px 500px at 20% 0%, #48205e 0%, transparent 60%),
+        radial-gradient(700px 400px at 90% 100%, #1d3b66 0%, transparent 55%),
+        #0d0b14;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      padding: 40px 32px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 28px;
+      background: rgba(18, 15, 28, .82);
+      box-shadow: 0 30px 80px rgba(0,0,0,.55);
+      text-align: center;
+    }
+    .mark {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      font-size: 30px;
+      background: linear-gradient(135deg, #ff6aa8, #a855f7);
+    }
+    h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; }
+    p { margin: 0 0 28px; color: #cfc7dd; font-size: 16px; line-height: 1.55; }
+    .go {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 17px 24px;
+      border-radius: 16px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #1a0b14;
+      text-decoration: none;
+      background: linear-gradient(135deg, #ff8ab8, #ff5c8a);
+      box-shadow: 0 12px 30px rgba(255, 92, 138, .35);
+    }
+    .go:hover { filter: brightness(1.06); }
+    .note { margin: 18px 0 0; font-size: 12px; line-height: 1.45; color: #8f879f; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark">💋</div>
+    <h1>AI-подруга</h1>
+    <p>Выбери характер собеседницы и начни лёгкий разговор. Первые сообщения — бесплатно.</p>
+    <a id="go" class="go" href="https://t.me/ai_podruga_chat_bot" rel="noopener">Открыть в Telegram</a>
+    <p class="note">Общение для взрослых. Оплата и правила — в боте.</p>
+  </main>
+
+  <!-- Yandex.Metrika counter -->
+  <script>
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      k = e.createElement(t); a = e.getElementsByTagName(t)[0];
+      k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(114912194, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114912194" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+
+  <script>
+    (function () {
+      var BOT = "https://t.me/ai_podruga_chat_bot";
+      var params = new URLSearchParams(window.location.search);
+      // Директ дописывает yclid сам — только цифры.
+      var yclid = (params.get("yclid") || "").replace(/[^0-9]/g, "").slice(0, 24);
+      // Метка источника: yandex / direct / yandex_<yclid>
+      var source = (params.get("utm_source") || "yandex")
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "")
+        .slice(0, 16) || "yandex";
+      if (!/^(yandex|direct|tg|vk|google)/.test(source)) source = "yandex";
+
+      var start = yclid ? source + "_" + yclid : source;
+      var link = BOT + "?start=" + encodeURIComponent(start.slice(0, 64));
+
+      var go = document.getElementById("go");
+      go.href = link;
+      go.addEventListener("click", function () {
+        if (window.ym) window.ym(114912194, "reachGoal", "bot_click");
+      });
+
+      // Клик уже случился в Директе — фиксируем цель и уводим в бота.
+      var moved = false;
+      function jump() {
+        if (moved) return;
+        moved = true;
+        if (window.ym) window.ym(114912194, "reachGoal", "bot_click");
+        window.location.replace(link);
+      }
+
+      // ждём инициализацию счётчика максимум 1,2 с, но не дольше.
+      var waited = 0;
+      var timer = setInterval(function () {
+        waited += 100;
+        if (window.ym && window.ym.a) { clearInterval(timer); setTimeout(jump, 250); }
+        else if (waited >= 1200) { clearInterval(timer); jump(); }
+      }, 100);
+    })();
+  </script>
+</body>
+</html>
